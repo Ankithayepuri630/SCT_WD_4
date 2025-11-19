@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfect To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <header class="topbar">
+    <div class="brand">Perfect To-Do</div>
+    <div class="top-controls">
+      <div id="userDisplay" class="user-display">Guest</div>
+      <button id="authBtn" class="btn small">Sign in</button>
+      <button id="themeBtn" class="btn small">🌙</button>
+    </div>
+  </header>
+
+  <main class="app-grid">
+    
+    <aside class="card sidebar">
+      <div class="profile">
+        <div id="avatar" class="avatar">G</div>
+        <div class="profile-info">
+          <div id="userName">Guest</div>
+          <div id="userEmail" class="muted">Not signed in</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><small class="muted">Total</small><strong id="statTotal">0</strong></div>
+        <div class="stat"><small class="muted">Done</small><strong id="statDone">0</strong></div>
+        <div class="stat"><small class="muted">Pending</small><strong id="statPending">0</strong></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="muted">Quick themes</div>
+        <div class="theme-row" style="margin-top:8px">
+          <button class="btn tiny" data-theme="">Default</button>
+          <button class="btn tiny" data-theme="dark">Dark</button>
+          <button class="btn tiny" data-theme="blue">Blue</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="muted">Upcoming reminders</div>
+        <div id="upcomingList" class="muted" style="margin-top:8px">None</div>
+      </div>
+    </aside>
+
+   
+    <section class="card main-col">
+      <div class="add-row">
+        <input id="taskInput" type="text" placeholder="Add a new task..." />
+        <select id="priority">
+          <option value="high">High</option>
+          <option value="med" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <input id="deadline" type="datetime-local" />
+        <button id="voiceBtn" class="btn small">🎤</button>
+        <button id="addBtn" class="btn">Add</button>
+      </div>
+
+      <div class="controls-row">
+        <select id="filter">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+        <button id="clearCompleted" class="btn tiny">Clear Completed</button>
+        <div style="margin-left:auto" class="muted">Click ✔ to complete • Confetti & celebration 🎉</div>
+      </div>
+
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+    </section>
+
+    
+    <aside class="card right-col">
+      <div><strong>Motivation</strong></div>
+      <div class="muted" style="margin-top:8px">Complete tasks to see celebration messages — small wins matter.</div>
+
+      <div style="margin-top:12px">
+        <strong>Tips</strong>
+        <ul class="muted" style="margin-top:8px">
+          <li>Use voice input for quick adding</li>
+          <li>Set deadlines for reminders</li>
+          <li>Switch theme for low-light comfort</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="celebrationMessage" class="celebrate-box" aria-hidden="true"></div>
+
+
+  <canvas id="confetti-canvas"></canvas>
+
+  
+  <audio id="celebrateSound" preload="auto">
+    <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type="audio/ogg">
+  </audio>
+
+  
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Sign in / Register</h3>
+      <input id="loginName" placeholder="Display name" />
+      <input id="loginEmail" placeholder="Email" />
+      <input id="loginPass" placeholder="Password" type="password" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button id="closeLogin" class="btn">Cancel</button>
+        <button id="registerBtn" class="btn">Register</button>
+        <button id="signinBtn" class="btn">Sign in</button>
+      </div>
+      <p class="muted" style="font-size:0.85rem;margin-top:8px">Demo credentials stored only in your browser (localStorage).</p>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
